@@ -42,6 +42,31 @@ def preprocess(text):
     return text.lower().replace('<br />', '\n').replace('<br>', '\n').replace('\\n', '\n').replace('&#xd;', '\n')
 
 
+def binary_search(sorted_items, target):
+    """
+    Perform binary search on a sorted list.
+
+    :param sorted_items: list of sorted comparable items
+    :param target: item to search for
+    :return: index of target if found, otherwise -1
+    """
+    left = 0
+    right = len(sorted_items) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        value = sorted_items[mid]
+
+        if value == target:
+            return mid
+        if value < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return -1
+
+
 def read_csv(csv_folder, split, sentence_limit, word_limit):
     """
     Read CSVs containing raw training data, clean documents and labels, and do a word-count.
